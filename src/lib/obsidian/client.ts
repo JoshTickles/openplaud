@@ -35,7 +35,7 @@ export class ObsidianClient {
 
     async writeNote(vaultPath: string, content: string): Promise<{ success: boolean; error?: string }> {
         try {
-            const response = await this.request(`/vault/${encodeURIComponent(vaultPath)}`, {
+            const response = await this.request(`/vault/${vaultPath.split("/").map(encodeURIComponent).join("/")}`, {
                 method: "PUT",
                 body: content,
             });
